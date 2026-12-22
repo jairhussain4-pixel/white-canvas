@@ -161,6 +161,8 @@ export default {
     ".vinxi/**",
     ".oj-cache/**",
     "src/routeTree.gen.ts",
+    // Static funnel pages, media, and third-party tracking snippets are not app source.
+    "public/**",
     // Agent tooling folders are not app source.
     ".agent/**",
     ".agents/**",
