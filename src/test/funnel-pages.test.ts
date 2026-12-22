@@ -17,7 +17,7 @@ describe("Funnel pages", () => {
     }
 
     expect(funnelHtmlForPath("/")).toContain("TIEMPO DE PROSPERAR");
-    expect(funnelHtmlForPath("/offer/")).toContain("Plan Faith");
+    expect(funnelHtmlForPath("/offer/")).toContain("Plan de Fe");
     expect(funnelHtmlForPath("/privacy/")).toContain("Privacidad");
   });
 });
