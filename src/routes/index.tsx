@@ -1,21 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { funnelHtmlForPath, funnelHtmlResponse } from "../lib/funnel";
+
+const INDEX_HTML = funnelHtmlForPath("/") ?? "";
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Página Branca" },
-      { name: "description", content: "Uma página branca, sem conteúdo visual." },
-      { property: "og:title", content: "Página Branca" },
-      { property: "og:description", content: "Uma página branca, sem conteúdo visual." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: Index,
+  server: {
+    handlers: {
+      GET: () => funnelHtmlResponse(INDEX_HTML),
+      HEAD: () => funnelHtmlResponse(INDEX_HTML, "HEAD"),
+    },
+  },
+  component: FunnelIndexFallback,
 });
 
-function Index() {
-  return <main aria-label="Página branca" className="min-h-screen bg-background" />;
+function FunnelIndexFallback() {
+  return (
+    <main>
+      <a href="/index.html">Tiempo de Prosperar</a>
+    </main>
+  );
 }
