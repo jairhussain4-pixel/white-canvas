@@ -22,4 +22,10 @@ describe("App routing", () => {
     expect(router.matchRoutes("/upsell-2").at(-1)?.routeId).toBe("/upsell-2");
     expect(router.matchRoutes("/upsell-3").at(-1)?.routeId).toBe("/upsell-3");
   });
+
+  it("matches the Spanish members route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/members").at(-1)?.routeId).toBe("/members");
+  });
 });
