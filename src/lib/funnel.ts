@@ -5,6 +5,9 @@ import quizHtml from "../funnel/quiz.html?raw";
 import refundHtml from "../funnel/refund.html?raw";
 import supportHtml from "../funnel/support.html?raw";
 import termsHtml from "../funnel/terms.html?raw";
+import upsellHtml from "../funnel/upsell.html?raw";
+import upsell2Html from "../funnel/upsell-2.html?raw";
+import upsell3Html from "../funnel/upsell-3.html?raw";
 
 const FUNNEL_PAGES: Record<string, string> = {
   "/": indexHtml,
@@ -13,6 +16,12 @@ const FUNNEL_PAGES: Record<string, string> = {
   "/quiz/index.html": quizHtml,
   "/offer": offerHtml,
   "/offer/index.html": offerHtml,
+  "/upsell": upsellHtml,
+  "/upsell/index.html": upsellHtml,
+  "/upsell-2": upsell2Html,
+  "/upsell-2/index.html": upsell2Html,
+  "/upsell-3": upsell3Html,
+  "/upsell-3/index.html": upsell3Html,
   "/privacy": privacyHtml,
   "/privacy/index.html": privacyHtml,
   "/refund": refundHtml,

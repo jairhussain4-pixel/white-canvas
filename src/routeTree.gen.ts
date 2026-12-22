@@ -16,6 +16,9 @@ import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UpsellRouteImport } from './routes/upsell'
+import { Route as Upsell2RouteImport } from './routes/upsell-2'
+import { Route as Upsell3RouteImport } from './routes/upsell-3'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +55,21 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UpsellRoute = UpsellRouteImport.update({
+  id: '/upsell',
+  path: '/upsell',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Upsell2Route = Upsell2RouteImport.update({
+  id: '/upsell-2',
+  path: '/upsell-2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Upsell3Route = Upsell3RouteImport.update({
+  id: '/upsell-3',
+  path: '/upsell-3',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +79,9 @@ export interface FileRoutesByFullPath {
   '/refund': typeof RefundRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/upsell': typeof UpsellRoute
+  '/upsell-2': typeof Upsell2Route
+  '/upsell-3': typeof Upsell3Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +91,9 @@ export interface FileRoutesByTo {
   '/refund': typeof RefundRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/upsell': typeof UpsellRoute
+  '/upsell-2': typeof Upsell2Route
+  '/upsell-3': typeof Upsell3Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,13 +104,35 @@ export interface FileRoutesById {
   '/refund': typeof RefundRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/upsell': typeof UpsellRoute
+  '/upsell-2': typeof Upsell2Route
+  '/upsell-3': typeof Upsell3Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/offer' | '/privacy' | '/quiz' | '/refund' | '/support' | '/terms'
+    | '/'
+    | '/offer'
+    | '/privacy'
+    | '/quiz'
+    | '/refund'
+    | '/support'
+    | '/terms'
+    | '/upsell'
+    | '/upsell-2'
+    | '/upsell-3'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/offer' | '/privacy' | '/quiz' | '/refund' | '/support' | '/terms'
+  to:
+    | '/'
+    | '/offer'
+    | '/privacy'
+    | '/quiz'
+    | '/refund'
+    | '/support'
+    | '/terms'
+    | '/upsell'
+    | '/upsell-2'
+    | '/upsell-3'
   id:
     | '__root__'
     | '/'
@@ -96,6 +142,9 @@ export interface FileRouteTypes {
     | '/refund'
     | '/support'
     | '/terms'
+    | '/upsell'
+    | '/upsell-2'
+    | '/upsell-3'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +155,9 @@ export interface RootRouteChildren {
   RefundRoute: typeof RefundRoute
   SupportRoute: typeof SupportRoute
   TermsRoute: typeof TermsRoute
+  UpsellRoute: typeof UpsellRoute
+  Upsell2Route: typeof Upsell2Route
+  Upsell3Route: typeof Upsell3Route
 }
 
 declare module '@tanstack/react-router' {
@@ -159,6 +211,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/upsell': {
+      id: '/upsell'
+      path: '/upsell'
+      fullPath: '/upsell'
+      preLoaderRoute: typeof UpsellRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upsell-2': {
+      id: '/upsell-2'
+      path: '/upsell-2'
+      fullPath: '/upsell-2'
+      preLoaderRoute: typeof Upsell2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upsell-3': {
+      id: '/upsell-3'
+      path: '/upsell-3'
+      fullPath: '/upsell-3'
+      preLoaderRoute: typeof Upsell3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -170,6 +243,9 @@ const rootRouteChildren: RootRouteChildren = {
   RefundRoute: RefundRoute,
   SupportRoute: SupportRoute,
   TermsRoute: TermsRoute,
+  UpsellRoute: UpsellRoute,
+  Upsell2Route: Upsell2Route,
+  Upsell3Route: Upsell3Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
