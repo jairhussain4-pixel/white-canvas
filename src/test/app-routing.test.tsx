@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the Spanish upsell routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/upsell").at(-1)?.routeId).toBe("/upsell");
+    expect(router.matchRoutes("/upsell-2").at(-1)?.routeId).toBe("/upsell-2");
+    expect(router.matchRoutes("/upsell-3").at(-1)?.routeId).toBe("/upsell-3");
+  });
 });
